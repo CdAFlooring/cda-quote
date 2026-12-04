@@ -35,6 +35,7 @@ section h2 small{font-weight:400;color:var(--muted);font-size:13px}
 .prod .t{font-weight:600}
 .prod .d{color:var(--muted);font-size:13px}
 .prod .p{text-align:right;white-space:nowrap;font-weight:600;color:var(--copper)}
+.prod .p small.from{font-size:11px;margin-bottom:-1px}
 .prod .p small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .prod input:checked+.box{border-color:var(--copper);background:#FBF3E8;box-shadow:0 0 0 1px var(--copper) inset}
 .text{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;margin-bottom:8px;outline:none}
@@ -128,7 +129,7 @@ function renderProducts(){
   var cur = val('prod') || CONFIG.PRODUCTS[0].id;
   $('#products').innerHTML = CONFIG.PRODUCTS.map(function(p){
     var shown = p.price + (inst ? CONFIG.INSTALL_FEE : 0);
-    return '<label class="prod"><input type="radio" name="prod" value="'+p.id+'"'+(p.id==cur?' checked':'')+'><div class="box"><div><div class="t">'+p.name+'</div><div class="d">'+p.spec+'</div></div><div class="p">'+shown+' บาท<small>ต่อ ตร.ม. '+(inst?'รวมติดตั้ง':'เฉพาะสินค้า')+'</small></div></div></label>';
+    return '<label class="prod"><input type="radio" name="prod" value="'+p.id+'"'+(p.id==cur?' checked':'')+'><div class="box"><div><div class="t">'+p.name+'</div><div class="d">'+p.spec+'</div></div><div class="p"><small class="from">ราคาเริ่มต้น</small>'+shown+' บาท<small>ต่อ ตร.ม. '+(inst?'รวมติดตั้ง':'เฉพาะสินค้า')+'</small></div></div></label>';
   }).join('');
 }
 function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
