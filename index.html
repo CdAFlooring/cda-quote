@@ -123,10 +123,14 @@ var CONFIG = {
 var $ = function(s){return document.querySelector(s)};
 var fmt = function(n){return Math.round(n/50)*50;};
 var money = function(n){return fmt(n).toLocaleString('en-US');};
-var prodHtml = CONFIG.PRODUCTS.map(function(p,i){
-  return '<label class="prod"><input type="radio" name="prod" value="'+p.id+'"'+(i==0?' checked':'')+'><div class="box"><div><div class="t">'+p.name+'</div><div class="d">'+p.spec+'</div></div><div class="p">'+p.price+' บาท<small>ต่อ ตร.ม.</small></div></div></label>';
-}).join('');
-$('#products').innerHTML = prodHtml;
+function renderProducts(){
+  var inst = val('mode')=='install';
+  var cur = val('prod') || CONFIG.PRODUCTS[0].id;
+  $('#products').innerHTML = CONFIG.PRODUCTS.map(function(p){
+    var shown = p.price + (inst ? CONFIG.INSTALL_FEE : 0);
+    return '<label class="prod"><input type="radio" name="prod" value="'+p.id+'"'+(p.id==cur?' checked':'')+'><div class="box"><div><div class="t">'+p.name+'</div><div class="d">'+p.spec+'</div></div><div class="p">'+shown+' บาท<small>ต่อ ตร.ม. '+(inst?'รวมติดตั้ง':'เฉพาะสินค้า')+'</small></div></div></label>';
+  }).join('');
+}
 function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
 function calc(){
   var area=parseFloat($('#area').value);
@@ -145,7 +149,10 @@ function refresh(){
   est.innerHTML = 'ราคาประมาณการ ('+r.p.name+', '+r.area+' ตร.ม., '+(r.install?'รวมติดตั้ง':'เฉพาะสินค้า')+')<b>'+money(r.low)+' – '+money(r.high)+' บาท</b>รวมค่าเผื่อเศษแผ่น ราคาจริงยืนยันหลังช่างสำรวจ';
   btn.disabled=false;
 }
-document.addEventListener('input',refresh); document.addEventListener('change',refresh); refresh();
+renderProducts();
+document.addEventListener('input',refresh);
+document.addEventListener('change',function(e){ if(e.target&&e.target.name=='mode') renderProducts(); refresh(); });
+refresh();
 
 var profile=null, inClient=false;
 function initLiff(){
