@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ขอราคา CDA Flooring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{--brown:#3E2A1E;--copper:#B5703B;--gold:#D9A86C;--cream:#F8F1E7;--line:#E4D6C3;--ink:#2B1D14;--muted:#7A6657}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Prompt','Noto Sans Thai',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.5;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+header{background:var(--brown);color:#fff;padding:22px 18px 20px}
+header h1{margin:0;font-size:22px;font-weight:600;letter-spacing:.2px}
+header p{margin:4px 0 0;color:var(--gold);font-size:14px}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+section h2{margin:0 0 10px;font-size:16px;font-weight:600;color:var(--brown)}
+section h2 small{font-weight:400;color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:15px;cursor:pointer;transition:.15s}
+.chip input:checked+span{background:var(--brown);border-color:var(--brown);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--copper);outline-offset:2px}
+.field{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.field input{flex:1;border:0;padding:12px 14px;font:inherit;font-size:18px;outline:none;min-width:0}
+.field em{padding:0 14px;color:var(--muted);font-style:normal}
+.field:focus-within{border-color:var(--copper)}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+.prod{display:block;margin-bottom:8px}
+.prod input{position:absolute;opacity:0;pointer-events:none}
+.prod .box{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:.15s}
+.prod .t{font-weight:600}
+.prod .d{color:var(--muted);font-size:13px}
+.prod .p{text-align:right;white-space:nowrap;font-weight:600;color:var(--copper)}
+.prod .p small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.prod input:checked+.box{border-color:var(--copper);background:#FBF3E8;box-shadow:0 0 0 1px var(--copper) inset}
+.text{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;margin-bottom:8px;outline:none}
+.text:focus{border-color:var(--copper)}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(62,42,30,.08)}
+#bar .in{max-width:640px;margin:0 auto}
+#est{font-size:13px;color:var(--muted);min-height:20px}
+#est b{display:block;color:var(--brown);font-size:20px;font-weight:600}
+button{width:100%;margin-top:8px;border:0;border-radius:14px;background:var(--copper);color:#fff;font:inherit;font-size:17px;font-weight:600;padding:13px;cursor:pointer}
+button:disabled{background:#CDBBA6}
+#done{display:none;text-align:center;padding:30px 18px}
+#done h2{color:var(--brown);font-size:20px;margin:8px 0}
+#err{color:#B3261E;font-size:14px;min-height:18px;margin-top:6px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>ประเมินราคาพื้น CDA Flooring</h1>
+  <p>ตอบสั้น ๆ ไม่กี่ข้อ รู้ราคาประมาณการทันที</p>
+</header>
+<main id="form">
+  <section><h2>ผู้ขอราคา</h2>
+    <div class="chips" data-name="who">
+      <label class="chip"><input type="radio" name="who" value="เจ้าของบ้าน" checked><span>เจ้าของบ้าน</span></label>
+      <label class="chip"><input type="radio" name="who" value="ผู้รับเหมา"><span>ผู้รับเหมา</span></label>
+      <label class="chip"><input type="radio" name="who" value="ดีไซเนอร์/อินทีเรีย"><span>ดีไซเนอร์/อินทีเรีย</span></label>
+      <label class="chip"><input type="radio" name="who" value="ช่างปูพื้น"><span>ช่างปูพื้น</span></label>
+      <label class="chip"><input type="radio" name="who" value="ผู้สนใจ"><span>ผู้สนใจ</span></label>
+    </div></section>
+  <section><h2>ประเภทงาน</h2>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="job" value="รีโนเวท" checked><span>รีโนเวท</span></label>
+      <label class="chip"><input type="radio" name="job" value="สร้างใหม่"><span>สร้างใหม่</span></label>
+    </div></section>
+  <section><h2>สถานที่</h2>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="loc" value="กรุงเทพฯ และปริมณฑล" checked><span>กรุงเทพฯ และปริมณฑล</span></label>
+      <label class="chip"><input type="radio" name="loc" value="ต่างจังหวัด"><span>ต่างจังหวัด</span></label>
+    </div></section>
+  <section><h2>แผนการใช้งาน</h2>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="when" value="ภายใน 2 สัปดาห์" checked><span>ภายใน 2 สัปดาห์</span></label>
+      <label class="chip"><input type="radio" name="when" value="ภายใน 1 เดือน"><span>ภายใน 1 เดือน</span></label>
+      <label class="chip"><input type="radio" name="when" value="ภายใน 3 เดือน"><span>ภายใน 3 เดือน</span></label>
+      <label class="chip"><input type="radio" name="when" value="ภายใน 6 เดือน"><span>ภายใน 6 เดือน</span></label>
+      <label class="chip"><input type="radio" name="when" value="ยังไม่มีแผน"><span>ยังไม่มีแผน</span></label>
+    </div></section>
+  <section><h2>พื้นที่ปูพื้น</h2>
+    <div class="field"><input id="area" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 45"><em>ตร.ม.</em></div>
+    <p class="hint">ไม่ทราบพื้นที่? คำนวณ กว้าง × ยาว ของห้อง แล้วรวมทุกห้องที่จะปู</p></section>
+  <section><h2>เลือกความหนา</h2><div id="products"></div></section>
+  <section><h2>รูปแบบราคา</h2>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="mode" value="install" checked><span>สินค้ารวมติดตั้ง</span></label>
+      <label class="chip"><input type="radio" name="mode" value="product"><span>เฉพาะสินค้า</span></label>
+    </div></section>
+  <section><h2>ข้อมูลติดต่อ <small>(ไม่บังคับ)</small></h2>
+    <input class="text" id="name" placeholder="ชื่อ" autocomplete="name">
+    <input class="text" id="phone" placeholder="เบอร์โทร" inputmode="tel" autocomplete="tel"></section>
+</main>
+<div id="done"><div style="font-size:44px">✅</div><h2>ส่งคำขอเรียบร้อยแล้วค่ะ</h2>
+  <p style="color:var(--muted)">กลับไปที่แชท LINE เพื่อดูรายละเอียด ทีมงานจะติดต่อกลับเพื่อนัดสำรวจหน้างาน</p>
+  <button id="close" style="max-width:280px">กลับไปที่แชท</button></div>
+<div id="bar"><div class="in">
+  <div id="est">กรอกพื้นที่และเลือกความหนา เพื่อดูราคาประมาณการ</div>
+  <button id="send" disabled>ส่งขอใบเสนอราคา</button>
+  <div id="err"></div>
+</div></div>
+
+<script>
+// ===== CONFIG: edit prices and settings here =====
+var CONFIG = {
+  LIFF_ID: '2012991211-RtkJSOfO',
+  INSTALL_FEE: 120,          // baht per m2 of floor, passed through to the installation partner
+  WASTE_LOW: 0.05,           // the buyer buys whole boxes and carries the waste
+  WASTE_HIGH: 0.10,
+  MIN_AREA: 10, MAX_AREA: 1000,
+  PRODUCTS: [
+    {id:'4',   name:'4 มม.',        spec:'SPC หนา 4 มม.',                 price:230},
+    {id:'5.5', name:'5.5 มม.',      spec:'SPC หนา 5.5 มม.',               price:280},
+    {id:'6+1.5', name:'6 มม. + IXPE 1.5 มม.', spec:'หนารวม 7.5 มม. มีโฟม IXPE', price:420},
+    {id:'8+1.5', name:'8 มม. + IXPE 1.5 มม.', spec:'หนารวม 9.5 มม. มีโฟม IXPE', price:550}
+  ]
+};
+// ================================================
+var $ = function(s){return document.querySelector(s)};
+var fmt = function(n){return Math.round(n/50)*50;};
+var money = function(n){return fmt(n).toLocaleString('en-US');};
+var prodHtml = CONFIG.PRODUCTS.map(function(p,i){
+  return '<label class="prod"><input type="radio" name="prod" value="'+p.id+'"'+(i==0?' checked':'')+'><div class="box"><div><div class="t">'+p.name+'</div><div class="d">'+p.spec+'</div></div><div class="p">'+p.price+' บาท<small>ต่อ ตร.ม.</small></div></div></label>';
+}).join('');
+$('#products').innerHTML = prodHtml;
+function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
+function calc(){
+  var area=parseFloat($('#area').value);
+  var p=CONFIG.PRODUCTS.filter(function(x){return x.id==val('prod');})[0];
+  var ok = area>=CONFIG.MIN_AREA && area<=CONFIG.MAX_AREA;
+  if(!ok) return {ok:false,area:area,p:p};
+  var inst = val('mode')=='install' ? area*CONFIG.INSTALL_FEE : 0;
+  return {ok:true,area:area,p:p,
+    low: area*(1+CONFIG.WASTE_LOW)*p.price+inst,
+    high:area*(1+CONFIG.WASTE_HIGH)*p.price+inst,
+    install: val('mode')=='install'};
+}
+function refresh(){
+  var r=calc(); var est=$('#est'), btn=$('#send');
+  if(!r.ok){ est.innerHTML = isNaN(r.area)||!r.area ? 'กรอกพื้นที่และเลือกความหนา เพื่อดูราคาประมาณการ' : 'กรุณากรอกพื้นที่ '+CONFIG.MIN_AREA+'-'+CONFIG.MAX_AREA+' ตร.ม.'; btn.disabled=true; return; }
+  est.innerHTML = 'ราคาประมาณการ ('+r.p.name+', '+r.area+' ตร.ม., '+(r.install?'รวมติดตั้ง':'เฉพาะสินค้า')+')<b>'+money(r.low)+' – '+money(r.high)+' บาท</b>รวมค่าเผื่อเศษแผ่น ราคาจริงยืนยันหลังช่างสำรวจ';
+  btn.disabled=false;
+}
+document.addEventListener('input',refresh); document.addEventListener('change',refresh); refresh();
+
+var profile=null, inClient=false;
+function initLiff(){
+  if(typeof liff==='undefined') return Promise.resolve();
+  return liff.init({liffId:CONFIG.LIFF_ID}).then(function(){
+    inClient = liff.isInClient();
+    if(!liff.isLoggedIn()){ liff.login(); return; }
+    return liff.getProfile().then(function(p){profile=p;if(p.displayName&&!$('#name').value)$('#name').value=p.displayName;});
+  }).catch(function(e){console.log('LIFF init',e);});
+}
+initLiff();
+
+function message(r){
+  var lines=['ขอใบเสนอราคา',
+    'ผู้ขอ: '+val('who'),'ประเภทงาน: '+val('job'),'สถานที่: '+val('loc'),'แผนใช้งาน: '+val('when'),
+    'พื้นที่: '+r.area+' ตร.ม.','รุ่น: '+r.p.name,'รูปแบบ: '+(r.install?'รวมติดตั้ง':'เฉพาะสินค้า'),
+    'ประมาณ: '+money(r.low)+' - '+money(r.high)+' บาท'];
+  if($('#name').value.trim()) lines.push('ชื่อ: '+$('#name').value.trim());
+  if($('#phone').value.trim()) lines.push('โทร: '+$('#phone').value.trim());
+  return lines.join('\n');
+}
+$('#send').onclick=function(){
+  var r=calc(); if(!r.ok) return;
+  var btn=this; btn.disabled=true; $('#err').textContent='';
+  if(typeof liff!=='undefined' && liff.isInClient && liff.isInClient()){
+    liff.sendMessages([{type:'text',text:message(r)}]).then(function(){
+      $('#form').style.display='none'; $('#bar').style.display='none'; $('#done').style.display='block';
+    }).catch(function(e){ btn.disabled=false; $('#err').textContent='ส่งไม่สำเร็จ กรุณาลองใหม่ หรือพิมพ์ "ขอราคา" ในแชท'; console.log(e);});
+  } else {
+    btn.disabled=false; $('#err').textContent='กรุณาเปิดหน้านี้จากเมนูในแชท LINE ของ CDA Flooring เพื่อส่งคำขอ';
+  }
+};
+$('#close').onclick=function(){ if(typeof liff!=='undefined' && liff.isInClient && liff.isInClient()) liff.closeWindow(); };
+</script>
+</body>
+</html>
