@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ติดต่อเรา - CDA Flooring</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
@@ -19,6 +20,12 @@ a.btn{display:inline-block;background:#b8723d;color:#fff;text-decoration:none;fo
 <p>กำลังโทรหาฝ่ายขาย...<br>เปิดทุกวัน 08:00 - 19:00</p>
 <a class="btn" href="tel:+66994259999">โทร 099-425-9999</a>
 </div>
-<script>setTimeout(function(){window.location.href='tel:+66994259999';},400);</script>
+<script>
+var T='tel:+66994259999';
+function dial(){window.location.href=T;}
+setTimeout(dial,300);
+window.addEventListener('pageshow',function(e){if(e.persisted)setTimeout(dial,200);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(dial,200);});
+</script>
 </body>
 </html>
